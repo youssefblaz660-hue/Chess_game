@@ -1,0 +1,45 @@
+:root{
+  --bg:#270606;
+  --panel:#2b0b0b;
+  --accent:#d62828;
+  --muted:#d9bdbd;
+  --card:#1a0a0a;
+  --text:#fff;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#140404,var(--bg));color:var(--text);-webkit-font-smoothing:antialiased}
+.container{max-width:1100px;margin:18px auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;color:#200}
+.title{font-weight:700;font-size:18px}
+.subtitle{font-size:13px;color:var(--muted)}
+.controls{display:flex;gap:8px;align-items:center}
+.controls select, .controls button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:var(--text)}
+main{display:flex;gap:16px;margin-top:16px}
+.left{flex:0 0 520px}
+.right{flex:1;min-width:260px}
+.board3d{
+  width:480px;height:480px; perspective:1000px; margin-bottom:12px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  padding:12px;border-radius:14px;
+}
+.board{
+  width:100%;height:100%;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:8px;transform-style:preserve-3d;transition:transform .45s;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+.square{display:flex;align-items:center;justify-content:center;font-size:34px;user-select:none;border:1px solid rgba(0,0,0,0.06);position:relative}
+.light{background:#f7d9c2;color:#000}
+.dark{background:#9b2f2f;color:#fff}
+.piece{cursor:pointer;transform:translateZ(18px)}
+.square.highlight{outline:4px solid rgba(214,40,40,0.45);z-index:5}
+.board-controls{display:flex;gap:8px;align-items:center;margin-top:6px}
+.status{margin-left:8px;color:var(--muted)}
+.info{background:var(--panel);padding:12px;border-radius:10px}
+.small{font-size:13px;color:var(--muted)}
+textarea#movesLog{width:100%;height:260px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text);padding:8px;border-radius:8px}
+footer{text-align:center;margin-top:18px;color:var(--muted)}
+button{cursor:pointer}
+@media(max-width:960px){main{flex-direction:column}.left{width:100%}.board3d{width:360px;height:360px}}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>شطرنج ثلاثي الأبعاد — Youssef Mohamed Fathy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">ش</div>
+        <div>
+          <div class="title">شطرنج ثلاثي الأبعاد</div>
+          <div class="subtitle">اللعب محلياً و ضد الذكاء الاصطناعي</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="small">الحقوق: <strong id="owner">Youssef Mohamed Fathy</strong></label>
+        <select id="mode">
+          <option value="local">لعب محلي (لاعبان على نفس الجهاز)</option>
+          <option value="ai">العب ضد الكمبيوتر</option>
+        </select>
+        <select id="aiLevel">
+          <option value="easy">سهل</option>
+          <option value="medium" selected>متوسط</option>
+          <option value="hard">صعب</option>
+        </select>
+        <button id="startBtn">ابدأ اللعبة</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="left">
+        <div id="board3d" class="board3d" aria-label="لوحة الشطرنج"></div>
+        <div class="board-controls">
+          <button id="undoBtn">تراجع</button>
+          <button id="resetBtn">إعادة</button>
+          <div id="status" class="status">جاهز</div>
+        </div>
+      </section>
+
+      <aside class="right info">
+        <h3>معلومات</h3>
+        <div class="small">أسماء اللاعبين افتراضياً: <strong id="p1">لاعب أول</strong> و <strong id="p2">يوسف</strong></div>
+        <div class="small" style="margin-top:8px">حركات اللعبة:</div>
+        <textarea id="movesLog" readonly></textarea>
+
+        <div style="margin-top:10px" class="small">
+          أصوات: <button id="toggleSound">تشغيل</button>
+        </div>
+
+        <div style="margin-top:12px" class="small">
+          تعمل الصفحة أوفلاين بعد التحميل الأول. لتشغيل بدون أخطاء في كروم افتح الملف عبر http(s) أو قم بتشغيل سيرفر محلي بسيط.
+        </div>
+      </aside>
+    </main>
+
+    <footer>© <span id="year"></span> جميع الحقوق محفوظة — Youssef Mohamed Fathy</footer>
+  </div>
+
+<script src="vendor/chess.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
